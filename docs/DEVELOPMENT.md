@@ -1,5 +1,28 @@
 # Implementation notes
 
+## GitHub release publishing
+
+The Lint and test addon workflow packages the install ZIP after lint, both
+native controller checks, test and performance checks. On a successful push to
+the original repository's main branch, the release job downloads that same
+run's artifact and publishes it using GitHub's repository-scoped token.
+Pull requests never publish. Only the release and branch cleanup jobs have write permission.
+
+For a new release, bump both TOCs and Core, and add one matching, player-facing
+changelog section. GitHub tags the tested merge commit and publishes the ZIP
+with that section as its release notes. Already published versions are skipped;
+unmatched tags and incomplete drafts stop the job instead of replacing assets.
+If main moved while checks ran, the latest main run is responsible for publishing.
+For a failed upload, inspect the draft and assets before retrying.
+
+On a green main run the cleanup job deletes a same-repository `codex/*`
+branch only if its PR merged into main, its tip still matches the merged PR's
+head, and no open PR uses it as a base or head. It leaves branches with
+new work, other names and failed merges alone.
+
+To test release and cleanup locally without GitHub credentials:
+`python -m unittest discover -s tests -p 'test_*.py'`.
+
 ## One-time Craftsman's Writs (1.7.0)
 
 The December 8, 2026 hotfix changes repeatable writs into one-time quests.
