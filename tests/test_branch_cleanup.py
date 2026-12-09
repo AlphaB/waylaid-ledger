@@ -18,6 +18,9 @@ class CleanupTests(unittest.TestCase):
         sha, new = "a" * 40, "b" * 40
         heads = {
             "refs/heads/codex/merged": sha,
+            "refs/heads/codex-legacy": sha,
+            "refs/heads/codex-legacy-moved": new,
+            "refs/heads/codexample": sha,
             "refs/heads/codex/active": sha,
             "refs/heads/codex/moved": new,
             "refs/heads/codex/fork": sha,
@@ -28,6 +31,9 @@ class CleanupTests(unittest.TestCase):
         }
         merged = [
             pr("codex/merged", sha),
+            pr("codex-legacy", sha),
+            pr("codex-legacy-moved", sha),
+            pr("codexample", sha),
             pr("codex/active", sha),
             pr("codex/moved", sha),
             pr("codex/fork", sha, repo="someone/waylaid-ledger"),
@@ -40,7 +46,10 @@ class CleanupTests(unittest.TestCase):
             pr("codex/active", sha, merged=False),
             pr("new-feature", sha, merged=False, base="codex/stack"),
         ]
-        self.assertEqual(cleanup.cleanup_candidates(heads, merged, opened), {"refs/heads/codex/merged": sha})
+        self.assertEqual(
+            cleanup.cleanup_candidates(heads, merged, opened),
+            {"refs/heads/codex/merged": sha, "refs/heads/codex-legacy": sha},
+        )
 
     def test_source_controls_branch_deletion_with_an_exact_lease(self):
         branch, sha = "codex/merged", "b" * 40

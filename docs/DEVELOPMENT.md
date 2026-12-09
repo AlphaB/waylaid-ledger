@@ -15,8 +15,8 @@ unmatched tags and incomplete drafts stop the job instead of replacing assets.
 If main moved while checks ran, the latest main run is responsible for publishing.
 For a failed upload, inspect the draft and assets before retrying.
 
-On a green main run the cleanup job deletes a same-repository `codex/*`
-branch only if its PR merged into main, its tip still matches the merged PR's
+On a green main run the cleanup job deletes a same-repository `codex-*` or
+`codex/*` branch only if its PR merged into main, its tip still matches the merged PR's
 head, and no open PR uses it as a base or head. It leaves branches with
 new work, other names and failed merges alone.
 

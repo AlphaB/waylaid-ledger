@@ -7,7 +7,7 @@ import subprocess
 
 from tools.publish_release import REF, REPO, run
 
-PREFIX = "refs/heads/codex/"
+PREFIXES = ("refs/heads/codex/", "refs/heads/codex-")
 
 
 def head_repo(pr):
@@ -31,14 +31,16 @@ def cleanup_candidates(heads, merged, opened):
         and pr["base"]["ref"] == "main"
         and head_repo(pr) == REPO
         and (branch := pr["head"]["ref"]) not in busy
-        and (full_ref := "refs/heads/" + branch).startswith(PREFIX)
+        and (full_ref := "refs/heads/" + branch).startswith(PREFIXES)
         and heads.get(full_ref) == pr["head"]["sha"]
         and re.fullmatch(r"[a-f0-9]{40}", pr["head"]["sha"])
     }
 
 
-def branch_heads(pattern=PREFIX + "*"):
-    result = run("git", "ls-remote", "--heads", "origin", pattern)
+def branch_heads(*patterns):
+    if not patterns:
+        patterns = tuple(prefix + "*" for prefix in PREFIXES)
+    result = run("git", "ls-remote", "--heads", "origin", *patterns)
     return {ref: oid for oid, ref in (line.split() for line in result.splitlines())}
 
 
