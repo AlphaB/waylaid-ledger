@@ -134,7 +134,7 @@ end
 test("controller settings owns a native focus scope and Back closes the whole settings panel", function()
     fixture(function(f, nav)
         addon.UI.ToggleSettings()
-        equal(addon.UI.settingsTitle:GetText(), "Waylaid Ledger  v" .. addon.version)
+        equal(addon.UI.settingsTitle:GetText(), "Waylaid Navigator  v" .. addon.version)
         equal(f.active, addon.UI.settings)
         equal(f.current, addon.UI.crateSourceButton)
         assert(f.groups[addon.UI.settings])
@@ -143,7 +143,7 @@ test("controller settings owns a native focus scope and Back closes the whole se
         HideUIPanel(SettingsPanel)
         equal(f.shown[addon.UI.settings], nil)
         Settings.OpenToCategory(addon.UI.settingsCategory:GetID())
-        equal(addon.UI.settingsTitle:GetText(), "Waylaid Ledger  v" .. addon.version)
+        equal(addon.UI.settingsTitle:GetText(), "Waylaid Navigator  v" .. addon.version)
         equal(f.current, addon.UI.crateSourceButton)
         equal(f.active, addon.UI.settings)
         equal(addon.UI.settings:SmartNavigationCloseHandler(), true)
@@ -528,21 +528,29 @@ test("Forever source discovers every options action and report editor in its reg
         end
         local candidate = {
             itemID = 264050,
-            reward = 75,
+            reward = 175,
             requirements = {},
             canShop = true,
             flag = 1,
             recipient = { destination = { name = "Recipient" } },
         }
+        local main = {
+            itemID = 264037,
+            reward = 175,
+            requirements = {},
+            canShop = true,
+            flag = 1,
+            recipient = candidate.recipient,
+        }
         local trip = {
             stop = { name = "Flight Stop" },
             count = 1,
-            rep = 75,
-            mask = 0,
-            required = {},
-            chosen = {},
+            rep = 175,
+            mask = 1,
+            required = { [main.itemID] = 1 },
+            chosen = { [main.itemID] = main },
             owned = {},
-            candidates = { candidate },
+            candidates = { main, candidate },
             additions = { { candidate = candidate } },
             departureWalk = 0,
             flight = 0,
@@ -568,7 +576,20 @@ test("Forever source discovers every options action and report editor in its reg
         assert(plannerActions[planner.refresh], "trip refresh missing from native discovery")
         planner.rows[1]:SetChecked(true)
         planner.rows[1].scripts.OnClick(planner.rows[1])
-        assert(planner.summary:GetText():find("150 rep", 1, true))
+        assert(planner.summary:GetText():find("350 rep", 1, true))
+        local oldQuestLog = C_QuestLog
+        C_QuestLog = {
+            IsQuestFlaggedCompleted = function(id)
+                return id == 94250 or id == 94237
+            end,
+        }
+        addon.TripPlanner.QuestTurnedIn(94250, true)
+        equal(planner.rows[1]:IsShown(), false)
+        equal(planner.send:IsShown(), false)
+        equal(planner.save:IsShown(), false)
+        equal(planner.summary:GetText(), "No remaining writs in this trip.")
+        assert(inspect(browser)[planner.refresh], "rebuild action missing from empty trip")
+        C_QuestLog = oldQuestLog
         addon.UI.SelectBrowserTab("crates", browser)
         browser.SmartNavigationCloseHandler()
         -- Every named addon dialog instantiated by the production UI must have

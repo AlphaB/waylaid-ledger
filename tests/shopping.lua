@@ -108,19 +108,19 @@ test("writ ranks compare the complete basket per reputation instead of its total
         local ok, err = pcall(function()
             f.price(4245, 400)
             f.price(264050, 100)
-            f.price(264077, 300)
-            f.price(264153, 500)
+            f.price(264077, 200)
+            f.price(264153, 350)
             local rows = Shopping.Entries("writs")
             equal(rows[1].itemID, 264153)
-            equal(rows[1].total, 900)
-            equal(rows[1].reward, 200)
-            equal(rows[1].unitCost, 4.5)
+            equal(rows[1].total, 750)
+            equal(rows[1].reward, 300)
+            equal(rows[1].unitCost, 2.5)
             equal(rows[2].itemID, 264077)
-            equal(rows[2].reward, 125)
-            equal(rows[2].unitCost, 5.6)
+            equal(rows[2].reward, 225)
+            equal(rows[2].unitCost, 600 / 225)
             equal(rows[3].itemID, 264050)
             equal(rows[3].total, 500)
-            equal(rows[3].reward, 75)
+            equal(rows[3].reward, 175)
             f.prices.auctionator[264153] = nil
             rows = Shopping.Entries("writs")
             equal(rows[1].itemID, 264077)
@@ -192,7 +192,7 @@ test("crate rewards rank Artisan at 30 Favor and leave unknown future rewards un
 end)
 
 test("reward metadata covers audited tiers without guessing new IDs or localization", function()
-    for _, range in ipairs({ { 264011, 264055, 75 }, { 264056, 264115, 125 }, { 264116, 264160, 200 } }) do
+    for _, range in ipairs({ { 264011, 264055, 175 }, { 264056, 264115, 225 }, { 264116, 264160, 300 } }) do
         for id = range[1], range[2] do
             equal(addon.Rewards.Amount("writs", id), range[3])
         end
@@ -415,8 +415,8 @@ test("browse rows render ranked totals, filter delivery names, and route clicks 
         addon.BrowseUI.Refresh(view)
         equal(view.headers[5].text, addon.L["Cost / reputation"])
         equal(view.headers[5].sortArrow:IsShown(), true)
-        equal(view.scroll.rows[1].unitCost.text, addon.Money(7))
-        equal(view.scroll.rows[1].reward.text, string.format(addon.L["%d rep"], 75))
+        equal(view.scroll.rows[1].unitCost.text, addon.Money(3))
+        equal(view.scroll.rows[1].reward.text, string.format(addon.L["%d rep"], 175))
         equal(#view.visibleEntries, 150)
         equal(#view.scroll.rows, 10)
         equal(view.scroll.rows[1].entry.itemID, 264050)
@@ -667,7 +667,10 @@ test("the writ browser hides completed orders by default and can show them even 
         view.deliveredButton.scripts.OnClick(view.deliveredButton)
         equal(#view.visibleEntries, 1)
         equal(view.visibleEntries[1].itemID, 264050)
-        equal(view.scroll.rows[1].deliveryName.text:match("^Delivered today"), "Delivered today")
+        equal(view.scroll.rows[1].deliveryName.text:match("^Delivered"), "Delivered")
+        equal(view.scroll.rows[1].entry.canShop, false)
+        equal(view.scroll.rows[1].entry.unitCost, nil)
+        equal(addon:ShopEntry("writs", 264050), false)
         equal(view.deliveredButton.text, "Hide delivered")
         view.deliveredButton.scripts.OnClick(view.deliveredButton)
         equal(#view.visibleEntries, 0)
@@ -678,5 +681,31 @@ test("the writ browser hides completed orders by default and can show them even 
         equal(crates.deliveredButton, nil)
         host:Hide()
         addon.BrowseUI.views.cached_writs, addon.BrowseUI.views.cached_crates = oldWrits, oldCrates
+    end)
+end)
+
+test("level-locked writs keep price details but cannot open a shopping basket", function()
+    fixture(function(f)
+        local oldLevel, level = UnitLevel, 19
+        UnitLevel = function()
+            return level
+        end
+        local id = 264065
+        local oldWrit = addon.Writs[id]
+        addon.Writs[id] = { requirements = { { itemID = 4245, quantity = 1 } }, questID = 94265 }
+        f.price(id, 50)
+        f.price(4245, 100)
+        local locked = Shopping.Entry("writs", id)
+        equal(locked.total, 150)
+        equal(locked.canShop, false)
+        equal(locked.reason, "Requires level 20")
+        equal(locked.unitCost, nil)
+        equal(addon:ShopEntry("writs", id), false)
+        equal(#f.searches, 0)
+        level = 20
+        equal(addon:ShopEntry("writs", id), true)
+        equal(#f.searches, 1)
+        UnitLevel = oldLevel
+        addon.Writs[id] = oldWrit
     end)
 end)

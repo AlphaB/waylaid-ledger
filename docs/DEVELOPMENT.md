@@ -1,5 +1,26 @@
 # Implementation notes
 
+## One-time Craftsman's Writs (1.7.0)
+
+The December 8, 2026 hotfix changes repeatable writs into one-time quests.
+The browser, item tooltip, shopping actions and trip planner share the same
+character completion and level checks. Confirmed turn-in events are persisted
+per character and quest. A pre-existing saved trip still retains its own
+checkmarks; these do not seed permanent history. Route estimates use the new
+base reputation values and show documented gold caps separately from costs.
+Special Deliveries progress is left to the game's quest log rather than
+estimated from every completed writ flag.
+
+Validation: 258 Lua 5.1 checks; 260 checks against each freshly fetched
+pinned and latest Forever controller source; all five scan performance
+scenarios; format and install ZIP integrity checks.
+
+Still to verify in a live Forever client: a previously completed writ's
+server flag, one new turn-in across reload on the same character and an alt,
+and the saved/recommended planner's mouse and hardware-controller focus after
+a turn-in hides the last option. The live-client checks in CONTROLLER.md
+remain outstanding.
+
 ## README cleanup (1.6.1)
 
 Reduced the README to main features, installation/update instructions and the
@@ -168,7 +189,7 @@ secure execution still require the live-client checklist in README.
 
 ## Settings version (0.9.6)
 
-The settings heading displays `Waylaid Ledger  v` followed by `addon.version`,
+The settings heading displays `Waylaid Navigator  v` followed by `addon.version`,
 using the same installed version as diagnostics. It remains a noninteractive
 font string in the existing heading space; the initial controller target stays
 on Crate prices. Controller settings open/reopen checks and all ten localized

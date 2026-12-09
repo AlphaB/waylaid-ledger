@@ -3,7 +3,7 @@
 Open the **Writ trips** tab in the Auction House or saved-price browser. Choose a flight stop from the dropdown, which ranks the
 recommended trips by effective cost per reputation point. Tick or untick any
 optional writ to update the delivery order, shopping list, shopping total,
-estimated time, reputation and estimated coin-pouch return together. Selections are kept when switching
+estimated time, reputation and maximum gold reward together. Selections are kept when switching
 flight stops within the planner. Use **Rebuild trips** to generate fresh suggestions from your current location, bags and saved prices.
 
 In **Settings**, set **Time value (gold/hour)** and select **Apply**. Reopen
@@ -20,9 +20,9 @@ mapped recipient and a price for every item you are missing to recommend a
 purchase. Optional writs with incomplete price data show **No price**. Writs
 already delivered by the current character are skipped. Quantities are combined across
 each trip, and only the current character's bags offset purchases. Saved Auction
-House prices can change. Flight fares and coin-pouch returns are outside the
-shopping total. The separate return estimate combines the published pouch
-ranges for Journeyman and Expert writs with the published Artisan average.
+House prices can change. Flight fares and gold rewards are outside the shopping total. The separate
+gold cap sums Blizzard's maximum payout per writ; it is not an estimate of
+what will actually drop. Writs above your character's level are not suggested.
 
 The seed locations come from
 [WritRoute 1.2.0](https://www.curseforge.com/wow/addons/craftsmans-writroute-for-forever/files/9712722)
@@ -71,8 +71,8 @@ saved estimate are included in the search.
 Select **Save trip** once your optional writs are selected. You can then
 send the list to Auctionator or close the planner. **Saved trip** or
 `/wll trip` opens the route anywhere. The next unfinished stop shows its zone
-and coordinates. The saved view shows the estimated return for the whole
-trip and the portion for writs checked off. Turn-ins automatically check off the matching writ in the
+and coordinates. The saved view shows the published gold caps for the whole
+trip and for writs checked off. Turn-ins automatically check off the matching writ in the
 saved route, including while the planner is closed.
 
 Each character has one saved trip. The route and recorded turn-ins persist
@@ -84,7 +84,7 @@ selection in its place.
 Pending in Forever. Compare mapped destinations and the discovered flight
 stops with the native map on each faction and continent. Compare predicted
 arrival and hand-in time with a completed trip. Verify shopping quantities,
-daily lockouts, empty planner states, the stop selector and optional checkboxes
+permanent character completion, level gates, empty planner states, the stop selector and optional checkboxes
 with mouse and native controller, scrolling, Back and focus return in both
 browsers. Verify the gold-per-hour
 field with mouse, keyboard and controller, including decimal input, applying a

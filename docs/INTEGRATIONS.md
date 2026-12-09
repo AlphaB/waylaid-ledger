@@ -71,7 +71,7 @@ basket opens `AuctionHouseFrame:SelectBrowseResult` and `QueryItem` with the
 correct BuyItems/BuyCommodities context. Equipment passes the item-ID variant
 query flag. Native quantity-selection events preserve commodity quantities
 through asynchronous list/display refreshes. The standard UI owns listing selection and purchase
-confirmation. No purchase API is invoked by Waylaid Ledger. The same readiness
+confirmation. No purchase API is invoked by Waylaid Navigator. The same readiness
 and rolling request budget gates opening a basket item.
 
 Native controller support uses Blizzard security-wrapped `RefreshButtonGroups`,
@@ -152,7 +152,7 @@ We do not use internal TSM modules, mutate groups/operations, or start its scann
 [TSM's price-source definitions](https://support.tradeskillmaster.com/custom-strings/which-price-sources-can-i-use-and-what-do-they-mean)
 explain why a current minimum-buyout estimate and a weighted historical market
 value must remain distinct. TSM's own data installation/sync is managed by TSM;
-Waylaid Ledger needs no additional desktop component.
+Waylaid Navigator needs no additional desktop component.
 
 ## Resolution and freshness
 

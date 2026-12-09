@@ -29,7 +29,7 @@ end
 function Planner.UpdateShopping()
     local state = Planner.state
     if state and state.host:IsVisible() and not state.saved then
-        state.send:SetEnabled(shoppingBlocker() == nil)
+        state.send:SetEnabled(state.send:IsShown() and shoppingBlocker() == nil)
     end
 end
 
@@ -44,19 +44,22 @@ end
 local function update(state, resetScroll)
     local trip = state.plans[state.index]
     local plan = trip and Trips.Recalculate(trip, state.selected[trip])
+    local deliverable = plan and plan.count > 0
     state.selector:SetShown(plan ~= nil)
-    state.save:SetShown(plan ~= nil)
+    state.save:SetShown(deliverable == true)
     local saved = Trips.Saved()
     addon.Localization.ButtonText(state.save, saved and L["Replace saved trip"] or L["Save trip"])
     state.savedButton:SetEnabled(saved ~= nil)
     addon.Localization.ButtonText(state.savedButton, L["Saved trip"])
     state.savedDetails:Hide()
     state.refresh:Show()
-    state.returns:SetText(plan and Trips.ReturnLabel(plan.coinReturn) or "")
-    state.send:SetShown(plan ~= nil)
-    state.send:SetEnabled(shoppingBlocker() == nil)
-    state.summary:SetText(plan and Trips.Summary(plan) or state.status)
-    state.totals:SetText(plan and Trips.Totals(plan) or "")
+    state.returns:SetText(deliverable and Trips.ReturnLabel(plan.coinReturn) or "")
+    state.send:SetShown(deliverable == true)
+    state.send:SetEnabled(deliverable == true and shoppingBlocker() == nil)
+    state.summary:SetText(
+        deliverable and Trips.Summary(plan) or (plan and L["No remaining writs in this trip."] or state.status)
+    )
+    state.totals:SetText(deliverable and Trips.Totals(plan) or "")
     state.note:SetShown(plan ~= nil)
     if trip then
         state.note:SetText(
@@ -67,7 +70,7 @@ local function update(state, resetScroll)
     end
     state.heading:SetShown(plan ~= nil)
     state.empty:SetShown(plan ~= nil and #plan.additions == 0)
-    state.details:SetText(plan and Trips.Describe(plan) or "")
+    state.details:SetText(deliverable and Trips.Describe(plan) or "")
 
     local offset = 25
     for index, addition in ipairs(plan and plan.additions or {}) do
@@ -131,11 +134,15 @@ local function updateSaved(state, resetScroll)
     layoutScroll(state, height, resetScroll)
 end
 
-function Planner.QuestTurnedIn(questID)
+function Planner.QuestTurnedIn(questID, knownWrit)
     local changed = Trips.RecordTurnIn(questID)
     local state = Planner.state
-    if changed and state and state.saved and state.host:IsVisible() then
-        updateSaved(state)
+    if state and state.host:IsVisible() then
+        if state.saved and changed then
+            updateSaved(state)
+        elseif not state.saved and knownWrit then
+            update(state)
+        end
     end
 end
 
@@ -151,6 +158,9 @@ local function sendShopping(state)
     end
     trip.owned = Trips.ReadBags()
     local plan = update(state)
+    if plan.count == 0 then
+        return
+    end
     if #plan.basket == 0 then
         addon:Print(L["You have everything in your bags."])
         return

@@ -136,8 +136,10 @@ local function initializeRow(view, row, entry)
     if entry.discount then
         detail = string.format(L["%d%% below usual"], entry.discount) .. " · " .. detail
     end
-    if entry.completedToday then
-        detail = L["Delivered today"] .. " · " .. detail
+    if entry.completed then
+        detail = L["Delivered"] .. " · " .. detail
+    elseif entry.restriction then
+        detail = entry.restriction .. " · " .. detail
     end
     row.deliveryName:SetText(detail)
     row.purchase:SetText(amount(entry.purchase))
@@ -244,7 +246,7 @@ function Browse.Render(view, resetFocus)
             or addon.DiscoveryLocales.Key(entry.name):find(query, 1, true)
             or addon.DiscoveryLocales.Key(addon.Shopping.DeliveryLabel(entry)):find(query, 1, true)
         then
-            if entry.completedToday and not view.showDelivered then
+            if entry.completed and not view.showDelivered then
                 hiddenDelivered = true
             else
                 visible[#visible + 1] = entry
@@ -295,7 +297,7 @@ function Browse.Render(view, resetFocus)
     view.priced = priced
     Browse.UpdateStatus(view)
     view.empty:SetText(
-        hiddenDelivered and L["Matching writs were delivered today. Select Show delivered to see them."]
+        hiddenDelivered and L["Matching writs are already delivered. Select Show delivered to see them."]
             or L["No matching items. Clear or change the search."]
     )
     view.empty:SetShown(#visible == 0)

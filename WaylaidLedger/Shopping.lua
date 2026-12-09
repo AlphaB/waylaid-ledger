@@ -66,7 +66,9 @@ function Shopping.Entry(kind, itemID)
     local entry =
         { kind = kind, itemID = itemID, name = addon.Catalog.ItemName(itemID), requirements = {}, deliveryRows = {} }
     entry.reward = addon.Rewards.Amount(kind, itemID)
-    entry.completedToday = kind == "writs" and addon.WritPricing.CompletedToday(itemID)
+    if kind == "writs" then
+        entry.restriction, entry.completed = addon.WritPricing.Unavailable(itemID)
+    end
     entry.purchaseQuote = purchaseQuote(kind, itemID)
     if entry.purchaseQuote and entry.purchaseQuote.status == "ok" and not entry.purchaseQuote.error then
         entry.purchase = entry.purchaseQuote.cost
@@ -77,7 +79,7 @@ function Shopping.Entry(kind, itemID)
     end
     if definition.unresolved then
         -- Keep the parser's raw detail on the definition for diagnostics.
-        entry.reason = L["Delivery requirements unresolved. Run a full AH scan."]
+        entry.reason = entry.restriction or L["Delivery requirements unresolved. Run a full AH scan."]
         entry.canShop = false
         return entry
     end
@@ -102,7 +104,8 @@ function Shopping.Entry(kind, itemID)
     if entry.purchase and entry.delivery then
         entry.total = entry.purchase + entry.delivery
     end
-    entry.canShop = #entry.requirements > 0
+    entry.canShop = #entry.requirements > 0 and not entry.restriction
+    entry.reason = entry.restriction or entry.reason
     local mode = kind == "writs" and addon.db.writSource or addon.db.source
     if (mode == "auto" or mode == "own") and (not entry.purchaseQuote or entry.purchaseQuote.status ~= "ok") then
         local snapshot = addon:GetMarket().items[itemID]
@@ -126,7 +129,9 @@ function Shopping.Entry(kind, itemID)
             end
         end
     end
-    entry.unitCost = addon.Rewards.UnitCost(entry.total, entry.reward)
+    if not entry.restriction then
+        entry.unitCost = addon.Rewards.UnitCost(entry.total, entry.reward)
+    end
     return entry
 end
 

@@ -30,7 +30,7 @@ end)
 test("settings register once on WoW's AddOns page and every entry point opens that category", function()
     local category = addon.UI.settingsCategory
     assert(category)
-    equal(category.name, "Waylaid Ledger")
+    equal(category.name, "Waylaid Navigator")
     local count = #Settings.categories
     addon.UI.RegisterSettings()
     addon.UI.RegisterSettings()

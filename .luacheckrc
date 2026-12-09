@@ -18,7 +18,7 @@ local wowGlobals = {
     "PanelTemplates_DeselectTab", "PanelTemplates_SelectTab", "PanelTemplates_TabResize",
     "SMART_NAV_INPUT_DIRECTION", "ScrollBoxConstants", "ScrollUtil", "SearchBoxTemplate_OnTextChanged", "Settings", "SettingsPanel",
     "SmartNavigation", "SmartNavigation_AddJumpNavigationOverride", "SmartNavigation_MarkFrameIgnored",
-    "TSM_API", "TooltipDataProcessor", "UIParent", "UnitFactionGroup", "UnitGUID", "UnitName",
+    "TSM_API", "TooltipDataProcessor", "UIParent", "UnitFactionGroup", "UnitGUID", "UnitLevel", "UnitName",
     "WOW_PROJECT_ID", "date", "debugprofilestop", "hooksecurefunc", "issecretvalue", "time", "tinsert",
 }
 

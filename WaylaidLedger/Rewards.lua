@@ -43,38 +43,39 @@ local favor = {
     [248713] = 30,
 }
 
-local reputation = {}
+local writTiers = {}
 -- These bounded groups cover all 150 individually matched entries in the
 -- Wowhead writ guide. Do not extrapolate rewards to IDs outside these groups.
-for id = 264011, 264055 do
-    reputation[id] = 75
+local function addWritTier(first, last, reputation, maxGold, minLevel)
+    local tier = { reputation = reputation, maxCopper = maxGold * 10000, minLevel = minLevel }
+    for id = first, last do
+        writTiers[id] = tier
+    end
 end
-for id = 264056, 264115 do
-    reputation[id] = 125
-end
-for id = 264116, 264160 do
-    reputation[id] = 200
-end
+
+-- Blizzard's December 8 hotfix publishes ceilings, not average pouch returns.
+addWritTier(264011, 264055, 175, 1)
+addWritTier(264056, 264115, 225, 2.5, 20)
+addWritTier(264116, 264160, 300, 6, 35)
 
 function Rewards.Amount(kind, itemID)
     if kind == "crates" then
         return favor[itemID]
     end
     if kind == "writs" then
-        return reputation[itemID]
+        local tier = writTiers[itemID]
+        return tier and tier.reputation
     end
 end
 
--- Pouch returns vary. Published loot observations are grouped by writ tier.
-function Rewards.CoinPouch(itemID)
-    local rep = reputation[itemID]
-    if rep == 75 then
-        return 2200, 4500
-    elseif rep == 125 then
-        return 5000, 9000
-    elseif rep == 200 then
-        return 7500
-    end
+function Rewards.WritMaxCopper(itemID)
+    local tier = writTiers[itemID]
+    return tier and tier.maxCopper
+end
+
+function Rewards.WritMinLevel(itemID)
+    local tier = writTiers[itemID]
+    return tier and tier.minLevel
 end
 
 function Rewards.UnitCost(total, reward)
