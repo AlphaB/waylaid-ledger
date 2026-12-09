@@ -54,7 +54,7 @@ addon.Locales.deDE = {
     ["Scan controls"] = "Scansteuerung",
     ["Clear remembered inventory"] = "Inventarstände löschen",
     ["WoW's AddOns settings are unavailable on this client."] = "Die AddOn-Einstellungen sind auf diesem Client nicht verfügbar.",
-    ["Waylaid Ledger - select and copy with Ctrl+C / Cmd+C"] = "Waylaid Ledger – markieren und mit Strg+C / Cmd+C kopieren",
+    ["Waylaid Navigator - select and copy with Ctrl+C / Cmd+C"] = "Waylaid Navigator – markieren und mit Strg+C / Cmd+C kopieren",
     ["No price"] = "Kein Preis",
     ["Purchase + delivery"] = "Kauf + Lieferung",
     ["Purchase (1)"] = "Kauf (1)",
@@ -82,7 +82,7 @@ addon.Locales.deDE = {
     [", own scan failed"] = ", eigener Scan fehlgeschlagen",
     ["Identify this shipment first to compare its filling costs."] = "Identifiziere diese Lieferung zuerst, um ihre Füllkosten zu vergleichen.",
     ["Delivery requirements unresolved. Run a full AH scan, then hover this item again."] = "Lieferbedarf unbekannt. Führe einen vollständigen Auktionshausscan aus und sieh den Artikel erneut an.",
-    ["Waylaid Ledger - delivery estimate"] = "Waylaid Ledger – Lieferkosten",
+    ["Waylaid Navigator - delivery estimate"] = "Waylaid Navigator – Lieferkosten",
     ["Incomplete prices"] = "Preise unvollständig",
     ["Left-click: open | Right-click: settings"] = "Linksklick: öffnen | Rechtsklick: Einstellungen",
     ["Drag to move around the minimap"] = "Ziehen, um den Knopf zu verschieben",
@@ -237,7 +237,7 @@ addon.Locales.frFR = {
     ["Scan controls"] = "Commandes d'analyse",
     ["Clear remembered inventory"] = "Effacer les inventaires",
     ["WoW's AddOns settings are unavailable on this client."] = "Les options des addons ne sont pas disponibles sur ce client.",
-    ["Waylaid Ledger - select and copy with Ctrl+C / Cmd+C"] = "Waylaid Ledger – sélectionner et copier avec Ctrl+C / Cmd+C",
+    ["Waylaid Navigator - select and copy with Ctrl+C / Cmd+C"] = "Waylaid Navigator – sélectionner et copier avec Ctrl+C / Cmd+C",
     ["No price"] = "Aucun prix",
     ["Purchase + delivery"] = "Achat + livraison",
     ["Purchase (1)"] = "Achat (1)",
@@ -265,7 +265,7 @@ addon.Locales.frFR = {
     [", own scan failed"] = ", échec de mon analyse",
     ["Identify this shipment first to compare its filling costs."] = "Identifiez d'abord cette livraison pour comparer les coûts de remplissage.",
     ["Delivery requirements unresolved. Run a full AH scan, then hover this item again."] = "Livraison non résolue. Analysez tout l'hôtel des ventes, puis survolez à nouveau cet objet.",
-    ["Waylaid Ledger - delivery estimate"] = "Waylaid Ledger – estimation de livraison",
+    ["Waylaid Navigator - delivery estimate"] = "Waylaid Navigator – estimation de livraison",
     ["Incomplete prices"] = "Prix incomplets",
     ["Left-click: open | Right-click: settings"] = "Clic gauche : ouvrir | Clic droit : options",
     ["Drag to move around the minimap"] = "Faites glisser autour de la minicarte",
@@ -420,7 +420,7 @@ addon.Locales.esES = {
     ["Scan controls"] = "Controles de análisis",
     ["Clear remembered inventory"] = "Borrar inventarios",
     ["WoW's AddOns settings are unavailable on this client."] = "Las opciones de addons no están disponibles en este cliente.",
-    ["Waylaid Ledger - select and copy with Ctrl+C / Cmd+C"] = "Waylaid Ledger: selecciona y copia con Ctrl+C / Cmd+C",
+    ["Waylaid Navigator - select and copy with Ctrl+C / Cmd+C"] = "Waylaid Navigator: selecciona y copia con Ctrl+C / Cmd+C",
     ["No price"] = "Sin precio",
     ["Purchase + delivery"] = "Compra + entrega",
     ["Purchase (1)"] = "Compra (1)",
@@ -448,7 +448,7 @@ addon.Locales.esES = {
     [", own scan failed"] = ", análisis propio fallido",
     ["Identify this shipment first to compare its filling costs."] = "Identifica este envío para comparar sus costes de llenado.",
     ["Delivery requirements unresolved. Run a full AH scan, then hover this item again."] = "Requisitos sin resolver. Analiza toda la subasta y vuelve a señalar este objeto.",
-    ["Waylaid Ledger - delivery estimate"] = "Waylaid Ledger: coste de entrega",
+    ["Waylaid Navigator - delivery estimate"] = "Waylaid Navigator: coste de entrega",
     ["Incomplete prices"] = "Precios incompletos",
     ["Left-click: open | Right-click: settings"] = "Clic izquierdo: abrir | Clic derecho: opciones",
     ["Drag to move around the minimap"] = "Arrastra para mover por el minimapa",
@@ -603,7 +603,7 @@ addon.Locales.ptBR = {
     ["Scan controls"] = "Controles de busca",
     ["Clear remembered inventory"] = "Limpar inventários salvos",
     ["WoW's AddOns settings are unavailable on this client."] = "As configurações de addons estão indisponíveis neste cliente.",
-    ["Waylaid Ledger - select and copy with Ctrl+C / Cmd+C"] = "Waylaid Ledger: selecione e copie com Ctrl+C / Cmd+C",
+    ["Waylaid Navigator - select and copy with Ctrl+C / Cmd+C"] = "Waylaid Navigator: selecione e copie com Ctrl+C / Cmd+C",
     ["No price"] = "Sem preço",
     ["Purchase + delivery"] = "Compra + entrega",
     ["Purchase (1)"] = "Compra (1)",
@@ -631,7 +631,7 @@ addon.Locales.ptBR = {
     [", own scan failed"] = ", busca própria falhou",
     ["Identify this shipment first to compare its filling costs."] = "Identifique esta remessa para comparar os custos de preenchimento.",
     ["Delivery requirements unresolved. Run a full AH scan, then hover this item again."] = "Requisitos não resolvidos. Faça uma busca completa do leilão e passe o cursor neste item novamente.",
-    ["Waylaid Ledger - delivery estimate"] = "Waylaid Ledger: estimativa de entrega",
+    ["Waylaid Navigator - delivery estimate"] = "Waylaid Navigator: estimativa de entrega",
     ["Incomplete prices"] = "Preços incompletos",
     ["Left-click: open | Right-click: settings"] = "Clique esquerdo: abrir | Clique direito: configurações",
     ["Drag to move around the minimap"] = "Arraste para mover ao redor do minimapa",
@@ -786,7 +786,7 @@ addon.Locales.ruRU = {
     ["Scan controls"] = "Управление сканированием",
     ["Clear remembered inventory"] = "Очистить сохранённые запасы",
     ["WoW's AddOns settings are unavailable on this client."] = "Настройки модификаций недоступны в этом клиенте.",
-    ["Waylaid Ledger - select and copy with Ctrl+C / Cmd+C"] = "Waylaid Ledger — выделите и скопируйте: Ctrl+C / Cmd+C",
+    ["Waylaid Navigator - select and copy with Ctrl+C / Cmd+C"] = "Waylaid Navigator — выделите и скопируйте: Ctrl+C / Cmd+C",
     ["No price"] = "Нет цены",
     ["Purchase + delivery"] = "Покупка + доставка",
     ["Purchase (1)"] = "Покупка (1)",
@@ -814,7 +814,7 @@ addon.Locales.ruRU = {
     [", own scan failed"] = ", своё сканирование не удалось",
     ["Identify this shipment first to compare its filling costs."] = "Сначала опознайте поставку, чтобы сравнить стоимость заполнения.",
     ["Delivery requirements unresolved. Run a full AH scan, then hover this item again."] = "Требования не определены. Выполните полное сканирование аукциона и снова наведите на предмет.",
-    ["Waylaid Ledger - delivery estimate"] = "Waylaid Ledger — стоимость доставки",
+    ["Waylaid Navigator - delivery estimate"] = "Waylaid Navigator — стоимость доставки",
     ["Incomplete prices"] = "Неполные цены",
     ["Left-click: open | Right-click: settings"] = "ЛКМ: открыть | ПКМ: настройки",
     ["Drag to move around the minimap"] = "Перетащите для перемещения вокруг миникарты",
@@ -969,7 +969,7 @@ addon.Locales.koKR = {
     ["Scan controls"] = "검색 제어",
     ["Clear remembered inventory"] = "저장된 소지품 지우기",
     ["WoW's AddOns settings are unavailable on this client."] = "이 클라이언트에서는 애드온 설정을 사용할 수 없습니다.",
-    ["Waylaid Ledger - select and copy with Ctrl+C / Cmd+C"] = "Waylaid Ledger - 선택 후 Ctrl+C / Cmd+C로 복사",
+    ["Waylaid Navigator - select and copy with Ctrl+C / Cmd+C"] = "Waylaid Navigator - 선택 후 Ctrl+C / Cmd+C로 복사",
     ["No price"] = "가격 없음",
     ["Purchase + delivery"] = "구매 + 납품",
     ["Purchase (1)"] = "구매 (1개)",
@@ -997,7 +997,7 @@ addon.Locales.koKR = {
     [", own scan failed"] = ", 자체 검색 실패",
     ["Identify this shipment first to compare its filling costs."] = "먼저 보급품을 확인한 뒤 채우기 비용을 비교하세요.",
     ["Delivery requirements unresolved. Run a full AH scan, then hover this item again."] = "납품 요구 사항을 확인하지 못했습니다. 경매장 전체 검색 후 이 아이템에 다시 커서를 올리세요.",
-    ["Waylaid Ledger - delivery estimate"] = "Waylaid Ledger - 납품 예상 비용",
+    ["Waylaid Navigator - delivery estimate"] = "Waylaid Navigator - 납품 예상 비용",
     ["Incomplete prices"] = "가격 정보 부족",
     ["Left-click: open | Right-click: settings"] = "왼쪽 클릭: 열기 | 오른쪽 클릭: 설정",
     ["Drag to move around the minimap"] = "드래그하여 미니맵 주위로 이동",
@@ -1152,7 +1152,7 @@ addon.Locales.zhTW = {
     ["Scan controls"] = "掃描控制",
     ["Clear remembered inventory"] = "清除已記錄的物品清單",
     ["WoW's AddOns settings are unavailable on this client."] = "此用戶端無法使用插件設定。",
-    ["Waylaid Ledger - select and copy with Ctrl+C / Cmd+C"] = "Waylaid Ledger－選取後按 Ctrl+C / Cmd+C 複製",
+    ["Waylaid Navigator - select and copy with Ctrl+C / Cmd+C"] = "Waylaid Navigator－選取後按 Ctrl+C / Cmd+C 複製",
     ["No price"] = "無價格",
     ["Purchase + delivery"] = "購買＋交付",
     ["Purchase (1)"] = "購買（1 個）",
@@ -1180,7 +1180,7 @@ addon.Locales.zhTW = {
     [", own scan failed"] = "，自行掃描失敗",
     ["Identify this shipment first to compare its filling costs."] = "請先辨識此批物資，再比較裝填費用。",
     ["Delivery requirements unresolved. Run a full AH scan, then hover this item again."] = "尚未確認交付需求。請完整掃描拍賣場後，再將游標移至此物品。",
-    ["Waylaid Ledger - delivery estimate"] = "Waylaid Ledger－交付費用估算",
+    ["Waylaid Navigator - delivery estimate"] = "Waylaid Navigator－交付費用估算",
     ["Incomplete prices"] = "價格資料不完整",
     ["Left-click: open | Right-click: settings"] = "左鍵：開啟 | 右鍵：設定",
     ["Drag to move around the minimap"] = "拖曳以沿小地圖移動",
@@ -1772,42 +1772,42 @@ for locale, label in pairs(sortHelp) do
 end
 
 -- Cached browser
-addon.Locales.deDE["Waylaid Ledger - saved prices"] = "Waylaid Ledger - gespeicherte Preise"
+addon.Locales.deDE["Waylaid Navigator - saved prices"] = "Waylaid Navigator - gespeicherte Preise"
 addon.Locales.deDE["Left-click opens the lists anywhere. Right-click opens settings."] =
     "Linksklick öffnet die Listen überall. Rechtsklick öffnet die Einstellungen."
 addon.Locales.deDE["Saved prices. Visit the auction house for current prices and purchases."] =
     "Gespeicherte Preise. Besuche das Auktionshaus für aktuelle Preise und Einkäufe."
-addon.Locales.frFR["Waylaid Ledger - saved prices"] = "Waylaid Ledger - prix enregistrés"
+addon.Locales.frFR["Waylaid Navigator - saved prices"] = "Waylaid Navigator - prix enregistrés"
 addon.Locales.frFR["Left-click opens the lists anywhere. Right-click opens settings."] =
     "Clic gauche : listes partout. Clic droit : options."
 addon.Locales.frFR["Saved prices. Visit the auction house for current prices and purchases."] =
     "Prix enregistrés. Rendez-vous à l’hôtel des ventes pour les prix actuels et les achats."
-addon.Locales.esES["Waylaid Ledger - saved prices"] = "Waylaid Ledger - precios guardados"
+addon.Locales.esES["Waylaid Navigator - saved prices"] = "Waylaid Navigator - precios guardados"
 addon.Locales.esES["Left-click opens the lists anywhere. Right-click opens settings."] =
     "Clic izquierdo: listas en cualquier lugar. Clic derecho: opciones."
 addon.Locales.esES["Saved prices. Visit the auction house for current prices and purchases."] =
     "Precios guardados. Visita la casa de subastas para ver precios actuales y comprar."
-addon.Locales.ptBR["Waylaid Ledger - saved prices"] = "Waylaid Ledger - preços salvos"
+addon.Locales.ptBR["Waylaid Navigator - saved prices"] = "Waylaid Navigator - preços salvos"
 addon.Locales.ptBR["Left-click opens the lists anywhere. Right-click opens settings."] =
     "Clique esquerdo abre as listas em qualquer lugar. Clique direito abre as configurações."
 addon.Locales.ptBR["Saved prices. Visit the auction house for current prices and purchases."] =
     "Preços salvos. Visite a casa de leilões para preços atuais e compras."
-addon.Locales.ruRU["Waylaid Ledger - saved prices"] = "Waylaid Ledger - сохранённые цены"
+addon.Locales.ruRU["Waylaid Navigator - saved prices"] = "Waylaid Navigator - сохранённые цены"
 addon.Locales.ruRU["Left-click opens the lists anywhere. Right-click opens settings."] =
     "Левая кнопка открывает списки в любом месте. Правая — настройки."
 addon.Locales.ruRU["Saved prices. Visit the auction house for current prices and purchases."] =
     "Сохранённые цены. Посетите аукцион, чтобы увидеть актуальные цены и сделать покупки."
-addon.Locales.koKR["Waylaid Ledger - saved prices"] = "Waylaid Ledger - 저장된 가격"
+addon.Locales.koKR["Waylaid Navigator - saved prices"] = "Waylaid Navigator - 저장된 가격"
 addon.Locales.koKR["Left-click opens the lists anywhere. Right-click opens settings."] =
     "왼쪽 클릭: 어디서나 목록 열기. 오른쪽 클릭: 설정 열기."
 addon.Locales.koKR["Saved prices. Visit the auction house for current prices and purchases."] =
     "저장된 가격입니다. 최신 가격 확인 및 구매는 경매장을 방문하세요."
-addon.Locales.zhTW["Waylaid Ledger - saved prices"] = "Waylaid Ledger - 已儲存價格"
+addon.Locales.zhTW["Waylaid Navigator - saved prices"] = "Waylaid Navigator - 已儲存價格"
 addon.Locales.zhTW["Left-click opens the lists anywhere. Right-click opens settings."] =
     "左鍵：隨時開啟清單。右鍵：開啟設定。"
 addon.Locales.zhTW["Saved prices. Visit the auction house for current prices and purchases."] =
     "已儲存的價格。請前往拍賣場查看最新價格及購買。"
-addon.Locales.esMX["Waylaid Ledger - saved prices"] = addon.Locales.esES["Waylaid Ledger - saved prices"]
+addon.Locales.esMX["Waylaid Navigator - saved prices"] = addon.Locales.esES["Waylaid Navigator - saved prices"]
 addon.Locales.esMX["Left-click opens the lists anywhere. Right-click opens settings."] =
     addon.Locales.esES["Left-click opens the lists anywhere. Right-click opens settings."]
 addon.Locales.esMX["Saved prices. Visit the auction house for current prices and purchases."] =
@@ -1971,62 +1971,48 @@ addon.Locales.koKR["Wait for the other addon's scan to finish before refreshing 
 addon.Locales.zhTW["Wait for the other addon's scan to finish before refreshing prices."] =
     "請等待其他插件掃描完成後再重新整理價格。"
 
-local writLabels = {
-    deDE = { "Geschätzter Münzbeutel", "Heute abgegeben", "%d%% unter dem üblichen Preis" },
-    frFR = { "Bourse estimée", "Livré aujourd’hui", "%d%% sous le prix habituel" },
-    esES = { "Bolsa de monedas estimada", "Entregado hoy", "%d%% por debajo de lo habitual" },
-    ptBR = { "Bolsa de moedas estimada", "Entregue hoje", "%d%% abaixo do preço habitual" },
-    ruRU = {
-        "Примерно в кошельке",
-        "Сдано сегодня",
-        "На %d%% дешевле обычного",
-    },
-    koKR = { "예상 동전 주머니 보상", "오늘 납품 완료", "평소보다 %d%% 저렴" },
-    zhTW = { "錢袋預估金額", "今日已交付", "比平常便宜 %d%%" },
+local writDealLabels = {
+    deDE = "%d%% unter dem üblichen Preis",
+    frFR = "%d%% sous le prix habituel",
+    esES = "%d%% por debajo de lo habitual",
+    ptBR = "%d%% abaixo do preço habitual",
+    ruRU = "На %d%% дешевле обычного",
+    koKR = "평소보다 %d%% 저렴",
+    zhTW = "比平常便宜 %d%%",
 }
-writLabels.esMX = writLabels.esES
-for locale, labels in pairs(writLabels) do
-    local dictionary = addon.Locales[locale]
-    dictionary["Estimated coin pouch"] = labels[1]
-    dictionary["Delivered today"] = labels[2]
-    dictionary["%d%% below usual"] = labels[3]
+writDealLabels.esMX = writDealLabels.esES
+for locale, text in pairs(writDealLabels) do
+    addon.Locales[locale]["%d%% below usual"] = text
 end
 
 local deliveredFilters = {
     deDE = {
         "Abgegebene zeigen",
         "Abgegebene ausblenden",
-        "Passende Aufträge wurden heute abgegeben. Wähle „Abgegebene zeigen“.",
     },
     frFR = {
         "Afficher les livrés",
         "Masquer les livrés",
-        "Les commandes correspondantes ont été livrées aujourd’hui. Sélectionnez « Afficher les livrés ».",
     },
     esES = {
         "Mostrar entregados",
         "Ocultar entregados",
-        "Los encargos coincidentes ya se entregaron hoy. Selecciona «Mostrar entregados».",
     },
     ptBR = {
         "Mostrar entregues",
         "Ocultar entregues",
-        "Os pedidos encontrados foram entregues hoje. Selecione «Mostrar entregues».",
     },
     ruRU = {
         "Показать сданные",
         "Скрыть сданные",
-        "Найденные заказы уже сданы сегодня. Выберите «Показать сданные».",
     },
     koKR = {
         "납품 완료 표시",
         "납품 완료 숨기기",
-        "일치하는 주문은 오늘 납품했습니다. 납품 완료 표시를 선택하세요.",
     },
     zhTW = {
         "顯示已交付",
         "隱藏已交付",
-        "符合條件的委託今天已交付。請選擇「顯示已交付」。",
     },
 }
 deliveredFilters.esMX = deliveredFilters.esES
@@ -2034,7 +2020,6 @@ for locale, labels in pairs(deliveredFilters) do
     local dictionary = addon.Locales[locale]
     dictionary["Show delivered"] = labels[1]
     dictionary["Hide delivered"] = labels[2]
-    dictionary["Matching writs were delivered today. Select Show delivered to see them."] = labels[3]
 end
 
 local tripKeys = {
@@ -2411,22 +2396,105 @@ for locale, labels in pairs(tripSaveLabels) do
     end
 end
 
-local tripReturnLabels = {
-    deDE = { "Geschätzter Münzertrag · %s", "Geschätzter Ertrag aus Abgaben · %s", "Routen neu planen" },
-    frFR = { "Retour en pièces estimé · %s", "Retour estimé des livraisons · %s", "Recalculer les tournées" },
-    esES = { "Retorno estimado en monedas · %s", "Retorno estimado de entregas · %s", "Recalcular rutas" },
-    ptBR = { "Retorno estimado em moedas · %s", "Retorno estimado das entregas · %s", "Recalcular rotas" },
-    ruRU = {
-        "Ожидаемая выплата · %s",
-        "Оценка выплат за сданные заказы · %s",
-        "Пересчитать маршруты",
-    },
-    koKR = { "예상 동전 보상 · %s", "납품한 주문의 예상 보상 · %s", "경로 다시 계산" },
-    zhTW = { "預估錢袋回收 · %s", "已交付預估回收 · %s", "重新規劃路線" },
+local rebuildTripLabels = {
+    deDE = "Routen neu planen",
+    frFR = "Recalculer les tournées",
+    esES = "Recalcular rutas",
+    ptBR = "Recalcular rotas",
+    ruRU = "Пересчитать маршруты",
+    koKR = "경로 다시 계산",
+    zhTW = "重新規劃路線",
 }
-tripReturnLabels.esMX = tripReturnLabels.esES
-for locale, labels in pairs(tripReturnLabels) do
-    addon.Locales[locale]["Estimated coin return · %s"] = labels[1]
-    addon.Locales[locale]["Estimated delivered return · %s"] = labels[2]
-    addon.Locales[locale]["Rebuild trips"] = labels[3]
+rebuildTripLabels.esMX = rebuildTripLabels.esES
+for locale, text in pairs(rebuildTripLabels) do
+    addon.Locales[locale]["Rebuild trips"] = text
+end
+
+local writHotfixKeys = {
+    "Maximum gold reward",
+    "Delivered",
+    "Already delivered by this character.",
+    "Requires level %d",
+    "Matching writs are already delivered. Select Show delivered to see them.",
+    "No remaining writs in this trip.",
+    "Trip gold cap · %s",
+    "Delivered gold cap · %s",
+}
+local writHotfixLabels = {
+    deDE = {
+        "Maximale Goldbelohnung",
+        "Abgegeben",
+        "Von diesem Charakter bereits abgegeben.",
+        "Benötigt Stufe %d",
+        "Passende Aufträge wurden bereits abgegeben. Wähle „Abgegebene zeigen“.",
+        "Keine offenen Aufträge auf dieser Route.",
+        "Maximales Gold der Route · %s",
+        "Maximales Gold aus Abgaben · %s",
+    },
+    frFR = {
+        "Récompense maximale en or",
+        "Livré",
+        "Déjà livré par ce personnage.",
+        "Niveau %d requis",
+        "Les commandes correspondantes sont déjà livrées. Sélectionnez « Afficher les livrés ».",
+        "Il ne reste aucune commande à livrer sur cette tournée.",
+        "Or maximal de la tournée · %s",
+        "Or maximal des livraisons effectuées · %s",
+    },
+    esES = {
+        "Recompensa máxima de oro",
+        "Entregado",
+        "Este personaje ya lo ha entregado.",
+        "Requiere nivel %d",
+        "Los encargos coincidentes ya se entregaron. Selecciona «Mostrar entregados».",
+        "No quedan encargos pendientes en esta ruta.",
+        "Oro máximo de la ruta · %s",
+        "Oro máximo de las entregas realizadas · %s",
+    },
+    ptBR = {
+        "Recompensa máxima em ouro",
+        "Entregue",
+        "Já entregue por este personagem.",
+        "Requer nível %d",
+        "Os pedidos encontrados já foram entregues. Selecione «Mostrar entregues».",
+        "Não há mais pedidos pendentes nesta rota.",
+        "Ouro máximo da rota · %s",
+        "Ouro máximo das entregas feitas · %s",
+    },
+    ruRU = {
+        "Максимальная награда золотом",
+        "Сдано",
+        "Этот персонаж уже сдал заказ.",
+        "Требуется уровень %d",
+        "Найденные заказы уже сданы. Выберите «Показать сданные».",
+        "На этом маршруте нет оставшихся заказов.",
+        "Максимум золота за маршрут · %s",
+        "Максимум золота за сданные заказы · %s",
+    },
+    koKR = {
+        "최대 골드 보상",
+        "납품 완료",
+        "이 캐릭터가 이미 납품했습니다.",
+        "%d 레벨 필요",
+        "일치하는 주문은 이미 납품했습니다. 납품 완료 표시를 선택하세요.",
+        "이 경로에 남은 주문이 없습니다.",
+        "경로 최대 골드 · %s",
+        "납품 완료 최대 골드 · %s",
+    },
+    zhTW = {
+        "最高金幣獎勵",
+        "已交付",
+        "此角色已交付此委託。",
+        "需要等級 %d",
+        "符合條件的委託已交付。請選擇「顯示已交付」。",
+        "這條路線沒有待交付的委託。",
+        "路線最高金幣 · %s",
+        "已交付委託最高金幣 · %s",
+    },
+}
+writHotfixLabels.esMX = writHotfixLabels.esES
+for locale, labels in pairs(writHotfixLabels) do
+    for index, key in ipairs(writHotfixKeys) do
+        addon.Locales[locale][key] = labels[index]
+    end
 end

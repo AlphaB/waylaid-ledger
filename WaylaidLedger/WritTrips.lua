@@ -246,7 +246,7 @@ local function candidatesFor(groups)
                 and writ
                 and not writ.unresolved
                 and #writ.requirements > 0
-                and not addon.WritPricing.CompletedToday(itemID)
+                and not addon.WritPricing.Unavailable(itemID)
             then
                 candidates[#candidates + 1] = {
                     itemID = itemID,
@@ -391,13 +391,12 @@ function Trips.Build(context, owned, quote, goldPerHour)
     return plans
 end
 
-local function evaluate(trip, selected, toggle)
-    local count, rep, mask = trip.count, trip.rep, trip.mask
-    local chosen, required = copy(trip.chosen), copy(trip.required)
-    for _, option in ipairs(trip.additions) do
-        local candidate = option.candidate
+local function evaluate(trip, selected, blocked, toggle)
+    local count, rep, mask = 0, 0, 0
+    local chosen, required = {}, {}
+    for _, candidate in ipairs(trip.candidates) do
         local id = candidate.itemID
-        if (selected[id] == true) ~= (id == toggle) then
+        if not blocked[id] and (trip.chosen[id] or ((selected[id] == true) ~= (id == toggle))) then
             chosen[id] = candidate
             count, rep = count + 1, rep + candidate.reward
             if not contains(mask, candidate.flag) then
@@ -419,7 +418,7 @@ local function evaluate(trip, selected, toggle)
     end
     local walk = trip.walk(mask)
     local localTime = walk.seconds + count * HAND_IN_SECONDS
-    local seconds = trip.departureWalk + trip.flight + localTime
+    local seconds = count > 0 and (trip.departureWalk + trip.flight + localTime) or 0
     return {
         count = count,
         rep = rep,
@@ -434,24 +433,28 @@ local function evaluate(trip, selected, toggle)
     }
 end
 
-local function addPouch(total, itemID)
-    local low, high = addon.Rewards.CoinPouch(itemID)
-    if low then
-        total.low, total.high = total.low + low, total.high + (high or low)
+local function addGold(total, itemID)
+    local maximum = addon.Rewards.WritMaxCopper(itemID)
+    if maximum then
+        total.maximum = total.maximum + maximum
     else
         total.unknown = true
     end
 end
 
 function Trips.Recalculate(trip, selected)
-    local plan = evaluate(trip, selected)
+    local blocked = {}
+    for _, candidate in ipairs(trip.candidates) do
+        blocked[candidate.itemID] = addon.WritPricing.Unavailable(candidate.itemID)
+    end
+    local plan = evaluate(trip, selected, blocked)
     plan.stop, plan.departure = trip.stop, trip.departure
     plan.departureWalk, plan.flight = trip.departureWalk, trip.flight
     plan.writs = {}
-    plan.coinReturn = { low = 0, high = 0 }
+    plan.coinReturn = { maximum = 0 }
     for _, candidate in ipairs(trip.candidates) do
         if plan.chosen[candidate.itemID] then
-            addPouch(plan.coinReturn, candidate.itemID)
+            addGold(plan.coinReturn, candidate.itemID)
             local recipient = candidate.recipient
             plan.writs[recipient] = plan.writs[recipient] or {}
             table.insert(plan.writs[recipient], candidate.itemID)
@@ -461,16 +464,18 @@ function Trips.Recalculate(trip, selected)
         return a.itemID < b.itemID
     end)
     plan.additions = {}
-    for index, option in ipairs(trip.additions) do
+    for _, option in ipairs(trip.additions) do
         local candidate = option.candidate
-        local alternative = evaluate(trip, selected, candidate.itemID)
-        local sign = selected[candidate.itemID] and -1 or 1
-        plan.additions[index] = {
-            candidate = candidate,
-            seconds = sign * (alternative.seconds - plan.seconds),
-            cost = plan.cost and alternative.cost and sign * (alternative.cost - plan.cost),
-        }
-        plan.stale = plan.stale or alternative.stale
+        if not blocked[candidate.itemID] then
+            local alternative = evaluate(trip, selected, blocked, candidate.itemID)
+            local sign = selected[candidate.itemID] and -1 or 1
+            plan.additions[#plan.additions + 1] = {
+                candidate = candidate,
+                seconds = sign * (alternative.seconds - plan.seconds),
+                cost = plan.cost and alternative.cost and sign * (alternative.cost - plan.cost),
+            }
+            plan.stale = plan.stale or alternative.stale
+        end
     end
     return plan
 end
@@ -492,17 +497,8 @@ local function money(copper)
 end
 
 function Trips.ReturnLabel(coin, delivered)
-    local estimate = L["Reward unknown"]
-    if not coin.unknown then
-        estimate = money(coin.low)
-        if coin.high ~= coin.low then
-            estimate = estimate .. "–" .. money(coin.high)
-        end
-    end
-    return string.format(
-        delivered and L["Estimated delivered return · %s"] or L["Estimated coin return · %s"],
-        estimate
-    )
+    local maximum = coin.unknown and L["Reward unknown"] or money(coin.maximum)
+    return string.format(delivered and L["Delivered gold cap · %s"] or L["Trip gold cap · %s"], maximum)
 end
 
 function Trips.Summary(plan)
@@ -586,7 +582,7 @@ end
 
 function Trips.Save(plan)
     local character = addon.Inventory.CurrentID()
-    if not character then
+    if not character or plan.count == 0 then
         return false
     end
     local saved = { stop = plan.stop.name, order = {} }
@@ -624,12 +620,11 @@ end
 
 function Trips.SavedRoute(saved)
     local lines, total, done, nextStop = {}, 0, 0, nil
-    local coinReturn, delivered = { low = 0, high = 0 }, { low = 0, high = 0 }
+    local coinReturn, delivered = { maximum = 0 }, { maximum = 0 }
     if saved.departure then
         lines[#lines + 1] = string.format(L["Flight · %s to %s"], saved.departure, saved.stop)
         lines[#lines + 1] = ""
     end
-    local flag = C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted
     for i, stop in ipairs(saved.order) do
         local zone = C_Map and C_Map.GetMapInfo(stop.mapID)
         local location = (zone and zone.name or saved.stop)
@@ -637,12 +632,12 @@ function Trips.SavedRoute(saved)
             .. string.format("%.1f, %.1f", 100 * stop.x, 100 * stop.y)
         lines[#lines + 1] = string.format(L["%d. %s · %s"], i, stop.name, location)
         for _, writ in ipairs(stop.writs) do
-            writ.done = writ.done or (writ.questID and flag and flag(writ.questID) == true) or nil
+            writ.done = writ.done or addon.WritPricing.IsCompleted(writ.itemID, writ.questID) or nil
             total = total + 1
-            addPouch(coinReturn, writ.itemID)
+            addGold(coinReturn, writ.itemID)
             if writ.done then
                 done = done + 1
-                addPouch(delivered, writ.itemID)
+                addGold(delivered, writ.itemID)
             else
                 nextStop = nextStop or (stop.name .. " · " .. location)
             end
@@ -670,7 +665,8 @@ function Trips.CurrentContinent()
 end
 
 function Trips.PricingKey()
-    return table.concat({ addon:MarketKey(), addon.db.writSource, addon.db.tsmKey, Trips.GoldPerHour() }, ":")
+    local level = UnitLevel and UnitLevel("player") or 0
+    return table.concat({ addon:MarketKey(), addon.db.writSource, addon.db.tsmKey, Trips.GoldPerHour(), level }, ":")
 end
 
 function Trips.Open(view)

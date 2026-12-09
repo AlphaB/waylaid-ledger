@@ -30,10 +30,63 @@ local WritPricing = addon.WritPricing
 local DAY = 86400
 local HISTORY_DAYS = 14
 
-function WritPricing.CompletedToday(itemID)
+local function completedQuests()
+    local records = addon.db and addon.db.completedWrits
+    if type(records) ~= "table" then
+        return nil
+    end
+    local character = addon.Inventory.CurrentID()
+    local observed = character and records[character]
+    return type(observed) == "table" and observed or nil
+end
+
+function WritPricing.IsCompleted(itemID, questID)
     local writ = addon.Writs[itemID]
+    questID = writ and writ.questID or questID
+    if not questID then
+        return false
+    end
+    local observed = completedQuests()
     local isCompleted = C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted
-    return writ and writ.questID and isCompleted and isCompleted(writ.questID) == true
+    return (observed and observed[questID] == true) or (isCompleted and isCompleted(questID) == true) or false
+end
+
+-- Only new, observed writ turn-ins are stored. Do not copy daily-era saved-trip
+-- checkmarks to this character's permanent history.
+function WritPricing.RecordTurnIn(questID)
+    local character = questID and addon.Inventory.CurrentID()
+    if not character then
+        return false
+    end
+    for _, writ in pairs(addon.Writs) do
+        if writ.questID == questID then
+            local records = addon.db.completedWrits
+            if type(records) ~= "table" then
+                records = {}
+                addon.db.completedWrits = records
+            end
+            records[character] = type(records[character]) == "table" and records[character] or {}
+            records[character][questID] = true
+            return true
+        end
+    end
+    return false
+end
+
+function WritPricing.RequiredLevel(itemID)
+    local minimum = addon.Rewards.WritMinLevel(itemID)
+    local level = minimum and UnitLevel and UnitLevel("player")
+    return level and level > 0 and level < minimum and minimum or nil
+end
+
+function WritPricing.Unavailable(itemID)
+    if WritPricing.IsCompleted(itemID) then
+        return addon.L["Already delivered by this character."], true
+    end
+    local minimum = WritPricing.RequiredLevel(itemID)
+    if minimum then
+        return string.format(addon.L["Requires level %d"], minimum), false
+    end
 end
 
 -- One observation per UTC day and scan type per auction market. Bulk scans

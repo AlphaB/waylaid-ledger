@@ -39,6 +39,8 @@ test("trip recommendations use known local flight stops and skip completed writs
     local oldMap, oldTaxi, oldVector, oldEnum, oldQuest = C_Map, C_TaxiMap, CreateVector2D, Enum, C_QuestLog
     local oldWrits, oldDestinations = addon.Writs, addon.WritDestinations
     local oldSaved, oldCurrentID = addon.db.savedWritTrips, addon.Inventory.CurrentID
+    local oldCompleted, oldLevel = addon.db.completedWrits, UnitLevel
+    addon.db.completedWrits = nil
     local character = "saved-trip-test"
     addon.db.savedWritTrips = nil
     addon.Inventory.CurrentID = function()
@@ -139,7 +141,7 @@ test("trip recommendations use known local flight stops and skip completed writs
     equal(plan.stop.name, "Landing")
     equal(plan.departure.name, "Departure")
     equal(plan.count, 3)
-    equal(plan.rep, 325)
+    equal(plan.rep, 625)
     equal(plan.cost, 203)
     equal(plan.order[1].recipient.destination.name, "First")
     equal(plan.order[2].recipient.destination.name, "Second")
@@ -147,7 +149,7 @@ test("trip recommendations use known local flight stops and skip completed writs
     assert(math.abs(plan.seconds - 220) < 1e-9)
     equal(#plan.additions, 2)
     equal(plan.additions[1].candidate.itemID, 264049)
-    equal(plan.additions[1].candidate.reward, 75)
+    equal(plan.additions[1].candidate.reward, 175)
     equal(plan.additions[1].cost, 1050)
     equal(plan.additions[1].seconds, 10)
     equal(plan.additions[2].candidate.itemID, 264056)
@@ -156,16 +158,16 @@ test("trip recommendations use known local flight stops and skip completed writs
     local faster = Trips.Build(context, owned, quote, 100)
     equal(faster[1].stop.name, "Departure")
     local report = Trips.Describe(plan)
-    assert(Trips.Summary(plan):find("325 rep", 1, true))
+    assert(Trips.Summary(plan):find("625 rep", 1, true))
     assert(report:find("adds 10 sec", 1, true))
     assert(report:find("adds 40 sec", 1, true))
     assert(report:find("200x Crafted Solid Shot", 1, true))
     assert(Trips.Totals(plan):find("Effective cost per rep", 1, true))
-    assert(Trips.OptionLabel(plan.additions[1]):find("extra cost 0g 10s 50c · +10 sec · +75 rep", 1, true))
+    assert(Trips.OptionLabel(plan.additions[1]):find("extra cost 0g 10s 50c · +10 sec · +175 rep", 1, true))
 
     local both = Trips.Recalculate(trip, { [264049] = true, [264056] = true })
     equal(both.count, 5)
-    equal(both.rep, 525)
+    equal(both.rep, 1025)
     equal(both.cost, 6254)
     assert(math.abs(both.seconds - 290) < 1e-9)
     equal(both.effective, Trips.EffectiveCost(both.cost, both.seconds, both.rep, 6))
@@ -180,10 +182,10 @@ test("trip recommendations use known local flight stops and skip completed writs
     addon.TripPlanner.Open(state, plans, "")
     local first = state.rows[1]
     equal(first:GetChecked(), false)
-    assert(state.returns:GetText():find("1g 22s 0c–2g 25s 0c", 1, true))
+    assert(state.returns:GetText():find("Trip gold cap · 6g 0s 0c", 1, true))
     first:SetChecked(true)
     first.scripts.OnClick(first)
-    assert(state.summary:GetText():find("400 rep", 1, true))
+    assert(state.summary:GetText():find("800 rep", 1, true))
     assert(state.totals:GetText():find("0g 12s 53c", 1, true))
     assert(state.details:GetText():find("250x Crafted Solid Shot", 1, true))
     state.selector.choices[2].choose()
@@ -191,12 +193,12 @@ test("trip recommendations use known local flight stops and skip completed writs
     equal(first:IsShown(), false)
     state.selector.choices[1].choose()
     equal(first:GetChecked(), true)
-    assert(state.summary:GetText():find("400 rep", 1, true))
+    assert(state.summary:GetText():find("800 rep", 1, true))
     state.rows[2]:SetChecked(true)
     state.rows[2].scripts.OnClick(state.rows[2])
     equal(state.summary:GetText(), Trips.Summary(both))
     equal(state.totals:GetText(), Trips.Totals(both))
-    assert(state.returns:GetText():find("1g 94s 0c–3g 60s 0c", 1, true))
+    assert(state.returns:GetText():find("Trip gold cap · 9g 50s 0c", 1, true))
     equal(state.details:GetText(), Trips.Describe(both))
     equal(state.savedButton:IsEnabled(), false)
     state.save.scripts.OnClick()
@@ -225,7 +227,7 @@ test("trip recommendations use known local flight stops and skip completed writs
     equal(Trips.Recalculate(limited[1], { [264049] = true }).cost, 1253)
     equal(Trips.Recalculate(limited[1], { [264056] = true }).cost, 5213)
     local unpriced = Trips.Recalculate(limited[1], { [264049] = true, [264056] = true })
-    equal(unpriced.rep, 525)
+    equal(unpriced.rep, 1025)
     equal(unpriced.cost, nil)
     equal(unpriced.effective, nil)
     assert(Trips.Describe(unpriced):find("260x Crafted Solid Shot · No price", 1, true))
@@ -277,9 +279,27 @@ test("trip recommendations use known local flight stops and skip completed writs
     local event = host.scripts.OnEvent
     event(host, "QUEST_TURNED_IN", 94286)
     event(host, "QUEST_TURNED_IN", 94250)
+    local afterTurnIn = Trips.Recalculate(trip, { [264049] = true, [264056] = true })
+    equal(afterTurnIn.count, 4)
+    equal(afterTurnIn.rep, 800)
+    equal(afterTurnIn.chosen[264086], nil)
+    UnitLevel = function()
+        return 19
+    end
+    local afterGate = Trips.Recalculate(trip, { [264049] = true, [264056] = true })
+    equal(afterGate.count, 2)
+    equal(afterGate.rep, 350)
+    equal(afterGate.chosen[264056], nil)
+    local levelLocked = Trips.Build(context, owned, quote, 6)
+    for _, suggestion in ipairs(levelLocked) do
+        for _, candidate in ipairs(suggestion.candidates) do
+            equal(candidate.reward, 175)
+        end
+    end
+    UnitLevel = oldLevel
     addon:Command("trip")
     assert(state.summary:GetText():find("1/5 writs delivered", 1, true))
-    assert(state.returns:GetText():find("Estimated delivered return · 0g 50s 0c–0g 90s 0c", 1, true))
+    assert(state.returns:GetText():find("Delivered gold cap · 2g 50s 0c", 1, true))
     local firstStop = Trips.Saved().order[1]
     equal(firstStop.writs[3].itemID, 264086)
     equal(firstStop.writs[3].done, true)
@@ -306,6 +326,7 @@ test("trip recommendations use known local flight stops and skip completed writs
     browser:Hide()
     addon.scanner:SetOpen(oldOpen)
     addon.db.savedWritTrips, addon.Inventory.CurrentID = oldSaved, oldCurrentID
+    addon.db.completedWrits = oldCompleted
     C_Map, C_TaxiMap, CreateVector2D, Enum, C_QuestLog = oldMap, oldTaxi, oldVector, oldEnum, oldQuest
     addon.Writs, addon.WritDestinations = oldWrits, oldDestinations
 end)

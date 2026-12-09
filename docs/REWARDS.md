@@ -1,7 +1,7 @@
 # Reward efficiency in 0.9.0
 
 The auction lists rank complete acquisition cost (one identified writ/crate plus
-all delivery goods) divided by its base repeatable reward. Writs use reputation;
+all delivery goods) divided by its base reward. Writs use reputation;
 crates use Merchant's Favor. The cheapest known filling option still supplies
 each crate's delivery cost. Ratios retain fractional copper when sorting; the
 display rounds up to the next copper so a positive cost never looks free.
@@ -19,13 +19,13 @@ Acquisition totals do not subtract cash rewards, owned goods, travel or AH fees.
 Reputation bonuses, random Favor bonuses, the one-time Shipping Label bonus and
 Forged Delivery Receipts are outside this base-reward comparison.
 
-## Wowhead research — 2026-11-16
+## Writ tiers after the December 8, 2026 hotfix
 
-| Writ tier | Base reputation | Identified item IDs |
-| --- | ---: | --- |
-| Journeyman | 75 | 264011–264055 (45 items) |
-| Expert | 125 | 264056–264115 (60 items) |
-| Artisan | 200 | 264116–264160 (45 items) |
+| Writ tier | Base reputation | Maximum gold | New level gate | Identified item IDs |
+| --- | ---: | ---: | ---: | --- |
+| Journeyman | 175 | 1g | None announced | 264011–264055 (45 items) |
+| Expert | 225 | 2g 50s | 20 | 264056–264115 (60 items) |
+| Artisan | 300 | 6g | 35 | 264116–264160 (45 items) |
 
 The tiers of all 150 items were matched individually against
 [Wowhead's writ guide](https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards),
@@ -34,10 +34,9 @@ outside them are assigned a reward. Item pages also show their tier, for example
 [Small Silk Pack](https://www.wowhead.com/forever/item=264050),
 [Truesilver Rod](https://www.wowhead.com/forever/item=264077) and
 [Runecloth Bag](https://www.wowhead.com/forever/item=264153).
-[Truesilver Rod's quest](https://www.wowhead.com/forever/quest=94277)
-independently reports 125 reputation for the player's supply faction. The two
-faction entries are alternatives, not a combined reward of 250. Writ Coin Pouches
-have variable cash contents, so their reported averages are not deducted.
+[Blizzard's December 8 hotfix](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-8-2026)
+supersedes the original daily writ rewards. Maxima are not expected payouts and
+are not deducted from prices or used as estimates of net cost.
 
 | Crate tier / variants | Herbs, Ore, Textiles, Curiosities | Fabrics, Ingots, Parts |
 | --- | ---: | ---: |
@@ -84,16 +83,16 @@ unknown future rewards, missing prices,
 fractional-copper order, ties, displayed rewards and localized control coverage.
 Live-client reward and layout verification remains outstanding.
 
-## Writ coin pouches, daily deliveries and prices
+## One-time writ deliveries and prices
 
-The writ tooltip shows a tier estimate for the variable Coin Pouch reward.
-[Wowhead's loot observations](https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards)
-and the [writ reward table](https://conquestcapped.com/guides/wow-forever/wow-forever-craftsmans-writs/#craftsman-s-writ-rewards-and-the-daily-limit)
-report tier-level figures. Journeyman estimates are 22–45 silver, Expert
-50–90 silver and Artisan about 75 silver. Per-order payouts are unverified.
+Each writ can now be completed once per character. The add-on respects the
+client's completion flag and also remembers writ turn-ins it observes. Old
+saved-trip checkmarks are not imported as permanent completions.
 
-Each named writ quest can be delivered once per character per daily reset.
-The browser and tooltip read the current character's quest completion flag.
+Blizzard added You're Hired! and Special Deliveries after Shipping Label.
+The latter counts eligible turn-ins since the hotfix, even before accepting
+the quest. Check the in-game quest log for progress. Neither one-time quest
+bonus is included in per-writ or trip efficiency.
 
 A deal is a fresh writ purchase quote at least 10% below the median of earlier
 scan days in the past 14 days. Comparison requires at least three earlier days

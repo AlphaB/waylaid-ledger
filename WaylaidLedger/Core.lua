@@ -1,6 +1,6 @@
 local addonName, addon = ...
 local L = addon.L
-addon.version = "1.6.1"
+addon.version = "1.7.0"
 local frame = CreateFrame("Frame")
 local SCHEMA_VERSION = 1
 local SOURCES = { auto = true, auctionator = true, tsm = true, own = true }
@@ -8,7 +8,7 @@ local WRIT_SOURCES = { auto = true, auctionator = true, tsm = true, own = true, 
 local TSM_KEYS = { dbminbuyout = "DBMinBuyout", dbmarket = "DBMarket" }
 
 function addon:Print(message)
-    DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Waylaid Ledger:|r " .. message)
+    DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Waylaid Navigator:|r " .. message)
 end
 
 function addon:Log(message)
@@ -668,7 +668,7 @@ function addon:Report()
     end
     local rows = self.lastCrateID and self:GetRows(self.lastCrateID) or nil
     local lines = {
-        "Waylaid Ledger " .. self.version,
+        "Waylaid Navigator " .. self.version,
         string.format("Client %s build %s (%s), interface %s", version, build, buildDate, interface),
         "Locale " .. GetLocale() .. "; market " .. self:MarketKey(),
         string.format(
@@ -1075,6 +1075,7 @@ local function initialize()
         "AUCTION_HOUSE_THROTTLED_SYSTEM_READY",
         "PLAYER_LOGIN",
         "QUEST_TURNED_IN",
+        "PLAYER_LEVEL_UP",
         "PLAYER_ENTERING_WORLD",
         "BAG_UPDATE_DELAYED",
         "BANKFRAME_OPENED",
@@ -1146,11 +1147,14 @@ frame:SetScript("OnEvent", function(_, event, argument)
     elseif event == "PLAYER_REGEN_ENABLED" then
         addon.Navigation.Install()
     elseif event == "QUEST_TURNED_IN" then
+        local knownWrit = addon.WritPricing.RecordTurnIn(argument)
         if addon.TripPlanner then
-            addon.TripPlanner.QuestTurnedIn(argument)
+            addon.TripPlanner.QuestTurnedIn(argument, knownWrit)
         end
         addon.UI.Update()
         addon.Tooltip.Refresh()
+    elseif event == "PLAYER_LEVEL_UP" then
+        addon.UI.Update()
     elseif event == "PLAYER_LOGIN" or event == "PLAYER_ENTERING_WORLD" then
         addon.Inventory.CaptureBags()
         addon.MinimapButton.Create()

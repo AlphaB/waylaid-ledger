@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.7.0
+
+- Updated Craftsman's Writs for the December 8 hotfix: one-time turn-ins, new
+  reputation values, and the published maximum gold rewards.
+- Delivered writs stay hidden by default and cannot be shopped or routed again
+  on the same character. Show delivered keeps their prices visible.
+- Expert and Artisan writs show their level requirements and are left out of
+  shopping and route suggestions until your character qualifies.
+
+### Waylaid Navigator branding
+
+
+- Rename Waylaid Ledger to Waylaid Navigator. Your saved settings, prices, and trips carry over, and existing slash commands still work.
+
 ## 1.6.1
 
 - Simplify the README to main features, installation and thanks.

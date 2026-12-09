@@ -122,7 +122,7 @@ test("writ hover is compact, suppresses duplicates and preserves the selected cr
         local tip = CreateFrame("GameTooltip")
         addon.Tooltip.Append(tip, 264050)
         equal(#tip.lines, 4)
-        equal(tip.lines[3][1], "Estimated coin pouch")
+        equal(tip.lines[3][1], "Maximum gold reward")
         equal(tip.lines[4][1], "1x Small Silk Pack")
         assert(not tip.lines[4][2]:match("~"))
         assert(not tip.lines[4][2]:match("%[A%]"))
@@ -148,7 +148,7 @@ test("writ source setting persists, rejects invalid sources and is visible in se
     addon:SetWritSource(oldSource)
 end)
 
-test("daily lockout follows the individual quest for the active character", function()
+test("one-time completion follows the individual quest for the active character", function()
     local oldQuestLog = C_QuestLog
     local completed = { [94250] = true }
     C_QuestLog = {
@@ -156,14 +156,62 @@ test("daily lockout follows the individual quest for the active character", func
             return completed[questID] or false
         end,
     }
-    equal(addon.WritPricing.CompletedToday(264050), true)
-    equal(addon.WritPricing.CompletedToday(264037), false)
+    equal(addon.WritPricing.IsCompleted(264050), true)
+    equal(addon.WritPricing.IsCompleted(264037), false)
     local tip = CreateFrame("GameTooltip")
     addon.Tooltip.Append(tip, 264050)
-    equal(tip.lines[4][1], "Delivered today")
+    equal(tip.lines[4][1], "Delivered")
     completed = {}
-    equal(addon.WritPricing.CompletedToday(264050), false)
+    equal(addon.WritPricing.IsCompleted(264050), false)
     C_QuestLog = oldQuestLog
+end)
+
+test("recorded turn-ins survive missing quest data without leaking across characters", function()
+    local oldCurrentID, oldRecords, oldQuest = addon.Inventory.CurrentID, addon.db.completedWrits, C_QuestLog
+    local character = "writ-character-a"
+    addon.Inventory.CurrentID = function()
+        return character
+    end
+    addon.db.completedWrits, C_QuestLog = nil, nil
+    equal(addon.WritPricing.RecordTurnIn(100362), false)
+    equal(addon.db.completedWrits, nil)
+    equal(addon.WritPricing.RecordTurnIn(94250), true)
+    equal(addon.WritPricing.IsCompleted(264050), true)
+    equal(addon.WritPricing.IsCompleted(264037), false)
+    equal(addon.WritPricing.IsCompleted(999999), false)
+    character = "writ-character-b"
+    equal(addon.WritPricing.IsCompleted(264050), false)
+    character = "writ-character-a"
+    equal(addon.WritPricing.IsCompleted(264050), true)
+    addon.Inventory.CurrentID, addon.db.completedWrits, C_QuestLog = oldCurrentID, oldRecords, oldQuest
+end)
+
+test("tier level gates and gold caps use post-hotfix boundaries", function()
+    local oldLevel = UnitLevel
+    local playerLevel = 19
+    UnitLevel = function()
+        return playerLevel
+    end
+    local rewards, writs = addon.Rewards, addon.WritPricing
+    equal(writs.RequiredLevel(264055), nil)
+    equal(writs.RequiredLevel(264056), 20)
+    equal(writs.RequiredLevel(264115), 20)
+    equal(writs.RequiredLevel(264116), 35)
+    equal(writs.RequiredLevel(264160), 35)
+    equal(writs.RequiredLevel(264161), nil)
+    playerLevel = 20
+    equal(writs.RequiredLevel(264056), nil)
+    playerLevel = 34
+    equal(writs.RequiredLevel(264116), 35)
+    playerLevel = 35
+    equal(writs.RequiredLevel(264116), nil)
+    playerLevel = 0
+    equal(writs.RequiredLevel(264116), nil)
+    UnitLevel = oldLevel
+    equal(rewards.WritMaxCopper(264055), 10000)
+    equal(rewards.WritMaxCopper(264056), 25000)
+    equal(rewards.WritMaxCopper(264116), 60000)
+    equal(rewards.WritMaxCopper(264161), nil)
 end)
 
 test("writ deals compare against the median of prior days using the same market and scan type", function()

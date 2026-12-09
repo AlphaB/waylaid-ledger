@@ -78,13 +78,15 @@ local function appendRows(tooltip, rows, detailed, compare)
 end
 
 function Tooltip.AppendWritInfo(tooltip, itemID, quote)
-    local minimum, maximum = addon.Rewards.CoinPouch(itemID)
-    if minimum then
-        local estimate = maximum and (money(minimum) .. "–" .. money(maximum)) or money(minimum)
-        tooltip:AddDoubleLine(L["Estimated coin pouch"], estimate, 1, 0.82, 0, 1, 1, 1)
+    local maximum = addon.Rewards.WritMaxCopper(itemID)
+    if maximum then
+        tooltip:AddDoubleLine(L["Maximum gold reward"], money(maximum), 1, 0.82, 0, 1, 1, 1)
     end
-    if addon.WritPricing.CompletedToday(itemID) then
-        tooltip:AddLine(L["Delivered today"], 1, 0.65, 0.2)
+    local restriction, delivered = addon.WritPricing.Unavailable(itemID)
+    if delivered then
+        tooltip:AddLine(L["Delivered"], 1, 0.65, 0.2)
+    elseif restriction then
+        tooltip:AddLine(restriction, 1, 0.65, 0.2)
     end
     if quote then
         local discount, median = addon.WritPricing.Discount(addon:GetMarket(), itemID, quote, time())
@@ -124,7 +126,7 @@ function Tooltip.Append(tooltip, itemID, data)
     tooltip.waylaidLedgerItemID = itemID
     if itemID == 248549 then
         tooltip:AddLine(" ")
-        tooltip:AddLine("Waylaid Ledger", 1, 0.82, 0)
+        tooltip:AddLine("Waylaid Navigator", 1, 0.82, 0)
         tooltip:AddLine(L["Identify this shipment first to compare its filling costs."], 0.75, 0.75, 0.75, true)
         return
     end
@@ -136,13 +138,13 @@ function Tooltip.Append(tooltip, itemID, data)
             and market.writPrices[itemID]
             and addon:ResolveRows({ { itemID = itemID, quantity = 1 } }, addon.db.writSource)[1]
         tooltip:AddLine(" ")
-        tooltip:AddLine(L["Waylaid Ledger - delivery estimate"], 1, 0.82, 0)
+        tooltip:AddLine(L["Waylaid Navigator - delivery estimate"], 1, 0.82, 0)
         Tooltip.AppendWritInfo(tooltip, itemID, quote)
     end
     if definition and definition.unresolved then
         if not writ then
             tooltip:AddLine(" ")
-            tooltip:AddLine("Waylaid Ledger", 1, 0.82, 0)
+            tooltip:AddLine("Waylaid Navigator", 1, 0.82, 0)
         end
         tooltip:AddLine(
             L["Delivery requirements unresolved. Run a full AH scan, then hover this item again."],
@@ -176,7 +178,7 @@ function Tooltip.Append(tooltip, itemID, data)
     local rows = addon:GetRows(itemID)
     local detailed = addon.db.tooltipDetails or (IsShiftKeyDown and IsShiftKeyDown())
     tooltip:AddLine(" ")
-    tooltip:AddLine("Waylaid Ledger", 1, 0.82, 0)
+    tooltip:AddLine("Waylaid Navigator", 1, 0.82, 0)
     appendRows(tooltip, rows, detailed, true)
 end
 

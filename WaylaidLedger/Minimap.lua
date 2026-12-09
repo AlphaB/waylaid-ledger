@@ -53,7 +53,7 @@ function Button.Create()
             return
         end
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-        GameTooltip:AddLine("Waylaid Ledger", 1, 0.82, 0)
+        GameTooltip:AddLine("Waylaid Navigator", 1, 0.82, 0)
         GameTooltip:AddLine(
             addon.scanner.open and L["Left-click: auction list"] or L["Left-click: saved crate and writ lists"],
             1,
