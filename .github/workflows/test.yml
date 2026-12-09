@@ -1,5 +1,7 @@
 name: Lint and test addon
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   native-controller:
     runs-on: ubuntu-latest
@@ -52,6 +54,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements-dev.txt
       - run: python tests/run.py
+      - run: python -m unittest discover -s tests -p 'test_*.py'
       - run: python tests/scan_performance.py --verify
       - run: python tests/scan_performance.py --scenario auctionator --verify
       - run: python tests/scan_performance.py --scenario auctionator-shopping --verify
@@ -63,3 +66,44 @@ jobs:
           name: WaylaidLedger-install
           path: dist/WaylaidLedger-*.zip
           if-no-files-found: error
+
+  release:
+    name: Publish stable release
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'AlphaB/waylaid-ledger'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: waylaid-navigator-release
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: WaylaidLedger-install
+          path: dist
+      - name: Publish the tested install ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/publish_release.py
+
+  cleanup:
+    name: Clean merged Codex branches
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'AlphaB/waylaid-ledger'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: waylaid-navigator-branch-cleanup
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Delete only unchanged, merged Codex heads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m tools.cleanup_branches
